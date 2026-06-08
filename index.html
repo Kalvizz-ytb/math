@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révisions Maths — 1ère Ens. Spécifique · Lycée du Parc 2025/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --bg2: #ffffff;
+    --ink: #1a1814;
+    --ink2: #4a4640;
+    --ink3: #8a8480;
+    --accent: #2d5a8e;
+    --accent2: #1a3a5c;
+    --green: #1a6b3a;
+    --green-bg: #edf7f1;
+    --red: #8b2020;
+    --red-bg: #fdf0f0;
+    --amber: #7a4a0a;
+    --amber-bg: #fdf5e6;
+    --border: rgba(26,24,20,0.12);
+    --border2: rgba(26,24,20,0.06);
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--accent2);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 120%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(45,90,142,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(26,58,92,0.6) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .site-header h1 {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    position: relative;
+    margin-bottom: 0.4rem;
+  }
+  .site-header p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    font-weight: 300;
+    position: relative;
+    letter-spacing: 0.03em;
+  }
+  .site-header .badge {
+    display: inline-block;
+    margin-top: 0.8rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 0.25rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    position: relative;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    color: var(--ink2);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* CHAPTER */
+  .chapter {
+    margin-bottom: 4rem;
+    scroll-margin-top: 60px;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .chapter-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.35;
+    min-width: 2.5rem;
+    text-align: right;
+  }
+  .chapter-title h2 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .chapter-title p {
+    font-size: 0.85rem;
+    color: var(--ink3);
+    font-weight: 400;
+  }
+  .chapter-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .chapter-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .chapter-links a:hover { background: var(--accent2); }
+  .chapter-links a.outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .chapter-links a.outline:hover { background: var(--accent); color: white; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+  .tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--ink3);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+    font-family: var(--sans);
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .card-definition { border-left: 3px solid var(--accent); }
+  .card-prop { border-left: 3px solid var(--green); }
+  .card-method { border-left: 3px solid var(--amber); }
+  .card-remark { border-left: 3px solid var(--ink3); background: var(--bg); }
+  .card-warning { border-left: 3px solid var(--red); background: var(--red-bg); }
+  .card-example { background: var(--bg); border: 1px dashed var(--border); }
+
+  .card-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .card-label.def { color: var(--accent); }
+  .card-label.prop { color: var(--green); }
+  .card-label.method { color: var(--amber); }
+  .card-label.remark { color: var(--ink3); }
+  .card-label.warning { color: var(--red); }
+  .card-label.example { color: var(--ink3); }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .card p { margin-bottom: 0.5rem; line-height: 1.7; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* MATH */
+  .math {
+    font-family: var(--mono);
+    background: rgba(45,90,142,0.06);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: var(--accent2);
+  }
+  .math-block {
+    font-family: var(--mono);
+    background: rgba(45,90,142,0.06);
+    border: 1px solid rgba(45,90,142,0.12);
+    padding: 0.8rem 1.2rem;
+    border-radius: 6px;
+    margin: 0.75rem 0;
+    font-size: 0.88rem;
+    color: var(--accent2);
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* EXERCISES */
+  .exercise {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .exercise-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .ex-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .ex-title { font-weight: 600; font-size: 0.95rem; }
+  .ex-cap {
+    margin-left: auto;
+    font-size: 0.7rem;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid rgba(122,74,10,0.2);
+    border-radius: 12px;
+    padding: 0.15rem 0.55rem;
+    font-weight: 500;
+  }
+  .exercise ol { padding-left: 1.4rem; }
+  .exercise li { margin-bottom: 0.35rem; line-height: 1.65; }
+
+  /* CORRECTION */
+  details.correction {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  details.correction summary {
+    background: var(--green-bg);
+    color: var(--green);
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    user-select: none;
+  }
+  details.correction summary::before {
+    content: '▶';
+    font-size: 0.65rem;
+    transition: transform 0.2s;
+  }
+  details[open].correction summary::before { transform: rotate(90deg); }
+  details.correction summary::-webkit-details-marker { display: none; }
+  .correction-body {
+    padding: 1rem 1.25rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+  .correction-body ol { padding-left: 1.4rem; }
+  .correction-body li { margin-bottom: 0.4rem; }
+  .correction-body .math-block { font-size: 0.82rem; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 0.75rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: rgba(45,90,142,0.08); color: var(--accent2); font-weight: 600; text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--border); }
+  td { padding: 0.4rem 0.75rem; border: 1px solid var(--border2); }
+  tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+
+  /* PROGRESS BAR */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+  }
+  .progress-label { min-width: 160px; color: var(--ink2); }
+  .progress-bar-wrap { flex: 1; background: var(--border2); border-radius: 99px; height: 6px; }
+  .progress-bar { height: 6px; border-radius: 99px; background: var(--accent); }
+  .progress-pct { min-width: 32px; text-align: right; color: var(--ink3); font-size: 0.78rem; }
+
+  /* INDEX */
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+  }
+  .index-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .index-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(45,90,142,0.12); }
+  .index-card-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.3;
+    line-height: 1;
+    min-width: 2rem;
+  }
+  .index-card-info strong { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.15rem; }
+  .index-card-info span { font-size: 0.75rem; color: var(--ink3); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .checklist li::before {
+    content: '○';
+    color: var(--ink3);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--ink3);
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* PRINT */
+  @media print {
+    nav, .chapter-links { display: none; }
+    .tab-content { display: block !important; }
+    details.correction { border: 1px solid #ccc; }
+    details.correction summary::after { content: ' (voir ci-dessous)'; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Révisions Mathématiques</h1>
+  <p>Fiches de cours · Exercices type bac · Corrections détaillées</p>
+  <span class="badge">Première Enseignement Spécifique · Lycée du Parc · 2025/2026</span>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#index">Accueil</a>
+    <a href="#ch1"><span class="nav-num">1</span> Suites générales</a>
+    <a href="#ch2"><span class="nav-num">2</span> Stat bivariée</a>
+    <a href="#ch3"><span class="nav-num">3</span> Suites arithm.</a>
+    <a href="#ch4"><span class="nav-num">4</span> Suites géom.</a>
+    <a href="#ch5"><span class="nav-num">5</span> Arbres probas</a>
+    <a href="#ch6"><span class="nav-num">6</span> Indépendance</a>
+    <a href="#ch7"><span class="nav-num">7</span> Exp.</a>
+    <a href="#ch8"><span class="nav-num">8</span> Var. instant.</a>
+    <a href="#ch9"><span class="nav-num">9</span> Var. globale</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- INDEX -->
+<section id="index">
+  <div class="index-grid">
+    <a class="index-card" href="#ch1">
+      <div class="index-card-num">1</div>
+      <div class="index-card-info">
+        <strong>Suites — généralités</strong>
+        <span>Définitions, récurrence, variations</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch2">
+      <div class="index-card-num">2</div>
+      <div class="index-card-info">
+        <strong>Statistique bivariée</strong>
+        <span>Tableaux croisés, probas conditionnelles</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch3">
+      <div class="index-card-num">3</div>
+      <div class="index-card-info">
+        <strong>Suites arithmétiques</strong>
+        <span>Raison, terme général, somme</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch4">
+      <div class="index-card-num">4</div>
+      <div class="index-card-info">
+        <strong>Suites géométriques</strong>
+        <span>Raison, terme général, somme</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch5">
+      <div class="index-card-num">5</div>
+      <div class="index-card-info">
+        <strong>Arbres de probabilités</strong>
+        <span>Probabilités conditionnelles, partitions</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch6">
+      <div class="index-card-num">6</div>
+      <div class="index-card-info">
+        <strong>Indépendance</strong>
+        <span>Événements indépendants, critère</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch7">
+      <div class="index-card-num">7</div>
+      <div class="index-card-info">
+        <strong>Fonctions exponentielles</strong>
+        <span>Propriétés, dérivée, variations</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch8">
+      <div class="index-card-num">8</div>
+      <div class="index-card-info">
+        <strong>Variation instantanée</strong>
+        <span>Taux de variation, tangente, dérivée</span>
+      </div>
+    </a>
+    <a class="index-card" href="#ch9">
+      <div class="index-card-num">9</div>
+      <div class="index-card-info">
+        <strong>Variations globales</strong>
+        <span>Fonction croissante, variations, extrema</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 1 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-num">1</div>
+    <div class="chapter-title">
+      <h2>Suites numériques — généralités</h2>
+      <p>Définitions, modes de définition, sens de variation, représentation graphique</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Cours-SuitesGeneralites-2025.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Methodes-SuitesGeneralites-2025.pdf" target="_blank" class="outline">📋 Fiche méthodes</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Exercices-Suites-2026.pdf" target="_blank" class="outline">✏️ Exercices</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/correction-exemples-cours-suites-1ens-sc.pdf" target="_blank" class="outline">✅ Corrections</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch1-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch1-methodes')">🔧 Méthodes</button>
+    <button class="tab" onclick="switchTab(this,'ch1-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch1-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Suite numérique</div>
+      <p>Une <strong>suite numérique</strong> est une fonction définie sur ℕ (ou une partie de ℕ) à valeurs dans ℝ. Si <span class="math">u</span> est une suite, on note <span class="math">u(n) = uₙ</span> le terme de rang <span class="math">n</span>.</p>
+      <p><em>Exemple :</em> La suite des nénuphars sur un étang — on note <span class="math">uₙ</span> le nombre de nénuphars à la semaine <span class="math">n</span>. On a <span class="math">u₀ = 1</span> et <span class="math">uₙ₊₁ = 2uₙ</span>.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-definition">
+        <div class="card-label def">Déf. 2</div>
+        <div class="card-title">Suite définie par une formule explicite</div>
+        <p>La suite est définie par une expression de <span class="math">uₙ</span> en fonction de <span class="math">n</span>. On peut calculer directement n'importe quel terme.</p>
+        <div class="math-block">Exemple : uₙ = 3n² − 2n + 1</div>
+        <p>On calcule <span class="math">u₅ = 3(25) − 10 + 1 = 66</span> sans passer par les termes précédents.</p>
+      </div>
+      <div class="card card-definition">
+        <div class="card-label def">Déf. 3</div>
+        <div class="card-title">Suite définie par récurrence</div>
+        <p>On donne le premier terme et une relation reliant <span class="math">uₙ₊₁</span> à <span class="math">uₙ</span> (ou à des termes précédents).</p>
+        <div class="math-block">u₀ = 1
+uₙ₊₁ = f(uₙ) pour tout n ∈ ℕ</div>
+        <p>Il faut calculer les termes dans l'ordre.</p>
+      </div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Sens de variation</div>
+      <p>Soit <span class="math">(uₙ)</span> une suite. Pour étudier ses variations, on calcule <span class="math">uₙ₊₁ − uₙ</span> :</p>
+      <div class="math-block">• Si uₙ₊₁ − uₙ > 0 pour tout n  →  (uₙ) est strictement croissante
+• Si uₙ₊₁ − uₙ < 0 pour tout n  →  (uₙ) est strictement décroissante
+• Si uₙ₊₁ − uₙ = 0 pour tout n  →  (uₙ) est constante</div>
+      <p>Alternativement, si <span class="math">uₙ > 0</span>, on peut étudier le signe de <span class="math">uₙ₊₁/uₙ − 1</span>.</p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 2 — Représentation graphique</div>
+      <p>On représente une suite dans un repère <span class="math">(n, uₙ)</span> par des points isolés (pas une courbe continue). L'axe des abscisses porte les entiers <span class="math">n</span>, l'ordonnée porte les valeurs <span class="math">uₙ</span>.</p>
+      <p>Pour une suite définie par récurrence <span class="math">uₙ₊₁ = f(uₙ)</span>, on peut faire une représentation en escalier : on part de <span class="math">(u₀, u₀)</span>, on monte jusqu'à la courbe <span class="math">y = f(x)</span>, puis on se déplace horizontalement jusqu'à la droite <span class="math">y = x</span>.</p>
+    </div>
+
+    <div class="card card-remark">
+      <div class="card-label remark">Remarque — Termes de la suite</div>
+      <p>La suite <span class="math">(uₙ)_{n≥0}</span> peut aussi être notée <span class="math">(uₙ)_{n∈ℕ}</span>. Le terme de rang <span class="math">0</span> est appelé <strong>terme initial</strong>.</p>
+      <p>Dans certains contextes, la suite peut être indexée à partir de <span class="math">n = 1</span> : on parle alors de <span class="math">(uₙ)_{n≥1}</span>.</p>
+    </div>
+  </div>
+
+  <div id="ch1-methodes" class="tab-content">
+    <div class="card card-method">
+      <div class="card-label method">M1 — Calculer un terme d'une suite explicite</div>
+      <p><strong>Procédé :</strong> substituer directement la valeur de <span class="math">n</span> dans la formule.</p>
+      <div class="math-block">uₙ = n² + 3n − 2
+u₅ = 25 + 15 − 2 = 38</div>
+    </div>
+    <div class="card card-method">
+      <div class="card-label method">M2 — Calculer les premiers termes par récurrence</div>
+      <p><strong>Procédé :</strong> partir de <span class="math">u₀</span> (ou <span class="math">u₁</span>) et appliquer la relation de récurrence de proche en proche.</p>
+      <div class="math-block">u₀ = 3, uₙ₊₁ = 2uₙ − 1
+u₁ = 2(3) − 1 = 5
+u₂ = 2(5) − 1 = 9
+u₃ = 2(9) − 1 = 17</div>
+    </div>
+    <div class="card card-method">
+      <div class="card-label method">M3 — Étudier les variations (méthode de la différence)</div>
+      <p><strong>Procédé :</strong> calculer <span class="math">uₙ₊₁ − uₙ</span> et étudier son signe.</p>
+      <div class="math-block">uₙ = 2n − 5
+uₙ₊₁ − uₙ = [2(n+1) − 5] − [2n − 5] = 2 > 0
+→ Suite strictement croissante</div>
+    </div>
+    <div class="card card-method">
+      <div class="card-label method">M4 — Déterminer le sens de variation par le quotient</div>
+      <p><strong>Procédé :</strong> si les termes sont strictement positifs, calculer <span class="math">uₙ₊₁/uₙ</span> et le comparer à 1.</p>
+      <div class="math-block">uₙ₊₁/uₙ > 1  →  croissante
+uₙ₊₁/uₙ < 1  →  décroissante</div>
+    </div>
+  </div>
+
+  <div id="ch1-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">1</div>
+        <div class="ex-title">Nénuphars sur un étang</div>
+        <span class="ex-cap">Cap. M1–M2</span>
+      </div>
+      <p>La surface couverte par des nénuphars sur un étang double chaque semaine. À la semaine 0, elle est de 1 m².</p>
+      <ol>
+        <li>Définir la suite <span class="math">(uₙ)</span> par récurrence.</li>
+        <li>Calculer <span class="math">u₀, u₁, u₂, u₃, u₄</span>.</li>
+        <li>Exprimer <span class="math">uₙ</span> en fonction de <span class="math">n</span>.</li>
+        <li>En quelle semaine la surface dépassera-t-elle 100 m² ?</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>On a <span class="math">u₀ = 1</span> et <span class="math">uₙ₊₁ = 2uₙ</span> pour tout <span class="math">n ∈ ℕ</span>.</li>
+            <li><span class="math">u₀ = 1</span>, <span class="math">u₁ = 2</span>, <span class="math">u₂ = 4</span>, <span class="math">u₃ = 8</span>, <span class="math">u₄ = 16</span>.</li>
+            <li>La suite est géométrique de raison 2 et de premier terme 1, donc <span class="math">uₙ = 2ⁿ</span>.</li>
+            <li>On cherche le plus petit <span class="math">n</span> tel que <span class="math">2ⁿ > 100</span>. <span class="math">2⁶ = 64 < 100</span> et <span class="math">2⁷ = 128 > 100</span>. Réponse : à partir de la semaine 7.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">2</div>
+        <div class="ex-title">Étude des variations d'une suite</div>
+        <span class="ex-cap">Cap. M3</span>
+      </div>
+      <p>Soit la suite définie par <span class="math">uₙ = n² − 4n + 3</span> pour tout <span class="math">n ∈ ℕ</span>.</p>
+      <ol>
+        <li>Calculer <span class="math">u₀, u₁, u₂, u₃, u₄, u₅</span>.</li>
+        <li>Montrer que la suite est décroissante sur <span class="math">[0 ; 2]</span> et croissante sur <span class="math">[2 ; +∞[</span>.</li>
+        <li>Déterminer le minimum de la suite.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li><span class="math">u₀ = 3</span>, <span class="math">u₁ = 0</span>, <span class="math">u₂ = -1</span>, <span class="math">u₃ = 0</span>, <span class="math">u₄ = 3</span>, <span class="math">u₅ = 8</span>.</li>
+            <li>On calcule <span class="math">uₙ₊₁ − uₙ = [(n+1)² − 4(n+1) + 3] − [n² − 4n + 3] = 2n − 3</span>.
+              <br>• Si <span class="math">n ≤ 1</span> : <span class="math">2n − 3 ≤ -1 < 0</span>, donc la suite est décroissante.
+              <br>• Si <span class="math">n ≥ 2</span> : <span class="math">2n − 3 ≥ 1 > 0</span>, donc la suite est croissante.</li>
+            <li>Le minimum est atteint en <span class="math">n = 2</span> : <span class="math">u₂ = -1</span>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 2 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-num">2</div>
+    <div class="chapter-title">
+      <h2>Statistique bivariée et probabilités conditionnelles</h2>
+      <p>Tableaux croisés, fréquences marginales et conditionnelles, paradoxe de Simpson</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Cours-InformationChiffrée-2024.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Exercices-TableauxCroises-2025.pdf" target="_blank" class="outline">✏️ Exercices</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/correction-exos-info-chiffree.pdf" target="_blank" class="outline">✅ Corrections</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Paradoxe-Simpson.pdf" target="_blank" class="outline">🔀 Paradoxe Simpson</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch2-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch2-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch2-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Tableau de contingence (tableau croisé)</div>
+      <p>Un <strong>tableau de contingence</strong> croise deux variables statistiques qualitatives ou quantitatives. Les cellules indiquent les effectifs (ou fréquences) conjoints. Les marges (lignes et colonnes totales) donnent les effectifs marginaux.</p>
+    </div>
+
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 2</div>
+      <div class="card-title">Fréquences marginales et conditionnelles</div>
+      <p><strong>Fréquence marginale :</strong> proportion d'un sous-groupe dans la population totale.</p>
+      <p><strong>Fréquence conditionnelle :</strong> proportion calculée au sein d'un sous-groupe particulier.</p>
+      <div class="math-block">f(B|A) = effectif(A ∩ B) / effectif(A)</div>
+      <p>C'est la fréquence de B parmi les individus vérifiant A.</p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Lecture d'un tableau croisé</div>
+      <p>Dans un tableau croisé avec les modalités A et B :</p>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th></th><th>B</th><th>B̄</th><th>Total</th></tr>
+          <tr><td><strong>A</strong></td><td>n(A∩B)</td><td>n(A∩B̄)</td><td>n(A)</td></tr>
+          <tr><td><strong>Ā</strong></td><td>n(Ā∩B)</td><td>n(Ā∩B̄)</td><td>n(Ā)</td></tr>
+          <tr><td><strong>Total</strong></td><td>n(B)</td><td>n(B̄)</td><td>n</td></tr>
+        </table>
+      </div>
+      <p>La probabilité conditionnelle : <span class="math">P(B|A) = n(A∩B) / n(A)</span></p>
+    </div>
+
+    <div class="card card-warning">
+      <div class="card-label warning">⚠ Paradoxe de Simpson</div>
+      <div class="card-title">Inversion des tendances à l'agrégation</div>
+      <p>Il est possible qu'une tendance observée dans plusieurs sous-groupes disparaisse ou s'inverse lorsqu'on agrège les données. Ce phénomène, appelé <strong>paradoxe de Simpson</strong>, survient lorsque les sous-groupes ont des tailles très différentes.</p>
+      <p><em>Exemple :</em> Un traitement médical peut sembler moins efficace dans chaque tranche d'âge mais plus efficace au total, si la répartition des tranches d'âge diffère selon le groupe (traité / non traité).</p>
+    </div>
+  </div>
+
+  <div id="ch2-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">3</div>
+        <div class="ex-title">Enquête sur les modes de transport</div>
+        <span class="ex-cap">Tableau croisé</span>
+      </div>
+      <p>Une enquête est menée auprès de 200 lycéens sur leur mode de transport et leur pratique sportive.</p>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th></th><th>Sportif</th><th>Non sportif</th><th>Total</th></tr>
+          <tr><td>Vélo / marche</td><td>48</td><td>12</td><td>60</td></tr>
+          <tr><td>Transports en commun</td><td>54</td><td>46</td><td>100</td></tr>
+          <tr><td>Voiture</td><td>18</td><td>22</td><td>40</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>120</strong></td><td><strong>80</strong></td><td><strong>200</strong></td></tr>
+        </table>
+      </div>
+      <ol>
+        <li>Quelle est la fréquence des lycéens venant en vélo ou à pied ?</li>
+        <li>Quelle est la fréquence conditionnelle d'être sportif, sachant qu'on vient en vélo ou à pied ?</li>
+        <li>Comparer avec la fréquence conditionnelle d'être sportif parmi ceux qui viennent en voiture.</li>
+        <li>Les événements « venir en vélo/marche » et « être sportif » sont-ils indépendants ?</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>f(vélo/marche) = 60/200 = 0,30 soit 30 %.</li>
+            <li>f(sportif | vélo/marche) = 48/60 = 0,80 soit 80 %.</li>
+            <li>f(sportif | voiture) = 18/40 = 0,45 soit 45 %. Les lycéens venant en vélo/marche sont bien plus sportifs.</li>
+            <li>f(sportif) = 120/200 = 0,60 ≠ f(sportif | vélo/marche) = 0,80. Les événements ne sont <strong>pas</strong> indépendants.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 3 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-num">3</div>
+    <div class="chapter-title">
+      <h2>Suites arithmétiques</h2>
+      <p>Raison, terme général, somme des termes, applications</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Cours-SuiteArithmetique2025V2.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-Cours-SuiteArithmetique2025V2.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Exercices-SuitesArithmetiques-2025.pdf" target="_blank" class="outline">✏️ Exercices</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-1EnsSpecifique-Exercices-SuitesArithmetiques-2025.pdf" target="_blank" class="outline">📋 Correction exercices</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch3-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch3-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch3-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Suite arithmétique</div>
+      <p>Une suite <span class="math">(uₙ)</span> est arithmétique s'il existe un réel <span class="math">r</span> tel que pour tout <span class="math">n ∈ ℕ</span> :</p>
+      <div class="math-block">uₙ₊₁ = uₙ + r</div>
+      <p>Le réel <span class="math">r</span> s'appelle la <strong>raison</strong> de la suite. La différence de deux termes consécutifs est constante.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 1 — Terme général</div>
+        <p>Si <span class="math">(uₙ)</span> est arithmétique de raison <span class="math">r</span> et de premier terme <span class="math">u₀</span>, alors :</p>
+        <div class="math-block">uₙ = u₀ + n·r</div>
+        <p>Plus généralement, pour tous entiers <span class="math">p</span> et <span class="math">n</span> :</p>
+        <div class="math-block">uₙ = uₚ + (n − p)·r</div>
+      </div>
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 2 — Somme des termes</div>
+        <p>La somme de <span class="math">n + 1</span> termes consécutifs d'une suite arithmétique :</p>
+        <div class="math-block">u₀ + u₁ + ... + uₙ = (n+1) × (u₀ + uₙ) / 2</div>
+        <p>Autrement dit : <strong>(nombre de termes) × (premier + dernier) / 2</strong></p>
+        <p>Cas particulier : <span class="math">1 + 2 + ... + n = n(n+1)/2</span></p>
+      </div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 3 — Sens de variation</div>
+      <div class="math-block">r > 0  →  suite strictement croissante
+r < 0  →  suite strictement décroissante
+r = 0  →  suite constante</div>
+      <p>La représentation graphique d'une suite arithmétique est un nuage de points alignés sur une droite de pente <span class="math">r</span>.</p>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Randonnée au lac d'Annecy</div>
+      <p>Un randonneur parcourt chaque jour 2 km de plus que la veille. Le premier jour, il fait 8 km.</p>
+      <p>La suite des distances est arithmétique de premier terme <span class="math">u₁ = 8</span> et de raison <span class="math">r = 2</span>.</p>
+      <div class="math-block">uₙ = 8 + (n − 1) × 2 = 2n + 6</div>
+      <p>Distance totale sur les 7 premiers jours : <span class="math">S = 7 × (8 + 20)/2 = 7 × 14 = 98 km</span></p>
+    </div>
+  </div>
+
+  <div id="ch3-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">4</div>
+        <div class="ex-title">Rangées de sièges dans une salle de spectacle</div>
+        <span class="ex-cap">Prop. 1 & 2</span>
+      </div>
+      <p>Une salle de spectacle a 20 rangées. La première rangée comporte 15 sièges, et chaque rangée suivante a 3 sièges de plus que la précédente.</p>
+      <ol>
+        <li>Quelle suite modélise le nombre de sièges par rangée ? Donner sa nature et ses caractéristiques.</li>
+        <li>Combien de sièges comporte la 15ème rangée ?</li>
+        <li>Calculer la capacité totale de la salle.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>Suite arithmétique de premier terme <span class="math">u₁ = 15</span> et de raison <span class="math">r = 3</span>.</li>
+            <li><span class="math">u₁₅ = 15 + (15−1)×3 = 15 + 42 = 57</span> sièges.</li>
+            <li>Dernier terme : <span class="math">u₂₀ = 15 + 19×3 = 72</span>. Total : <span class="math">S = 20 × (15 + 72)/2 = 20 × 43,5 = 870</span> sièges.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">5</div>
+        <div class="ex-title">Déterminer une suite arithmétique</div>
+        <span class="ex-cap">Prop. 1</span>
+      </div>
+      <p>Une suite arithmétique vérifie <span class="math">u₃ = 11</span> et <span class="math">u₈ = 26</span>.</p>
+      <ol>
+        <li>Déterminer la raison <span class="math">r</span> et le terme initial <span class="math">u₀</span>.</li>
+        <li>Exprimer <span class="math">uₙ</span> en fonction de <span class="math">n</span>.</li>
+        <li>Quel est le premier terme de la suite supérieur à 100 ?</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>On a <span class="math">u₈ − u₃ = 5r</span>, donc <span class="math">r = (26 − 11)/5 = 3</span>. Puis <span class="math">u₀ = u₃ − 3r = 11 − 9 = 2</span>.</li>
+            <li><span class="math">uₙ = 2 + 3n</span>.</li>
+            <li>On cherche le plus petit <span class="math">n</span> tel que <span class="math">2 + 3n > 100</span>, soit <span class="math">n > 98/3 ≈ 32,67</span>. Donc <span class="math">n = 33</span> et <span class="math">u₃₃ = 101</span>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 4 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-num">4</div>
+    <div class="chapter-title">
+      <h2>Suites géométriques</h2>
+      <p>Raison, terme général, somme des termes, applications financières</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Cours-SuiteGeometrique2025.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/correction_capacites_cours_suites_geometriques2025.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Exercices-SuitesGeometriques-2025.pdf" target="_blank" class="outline">✏️ Exercices</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-PremiereOption-Exercices-SuitesGeometriques-2025.pdf" target="_blank" class="outline">📋 Correction exercices</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch4-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch4-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch4-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Suite géométrique</div>
+      <p>Une suite <span class="math">(uₙ)</span> est géométrique s'il existe un réel <span class="math">q ≠ 0</span> tel que pour tout <span class="math">n ∈ ℕ</span> :</p>
+      <div class="math-block">uₙ₊₁ = q · uₙ</div>
+      <p>Le réel <span class="math">q</span> s'appelle la <strong>raison</strong> de la suite. Le rapport de deux termes consécutifs est constant (si les termes sont non nuls).</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 1 — Terme général</div>
+        <p>Si <span class="math">(uₙ)</span> est géométrique de raison <span class="math">q</span> et de premier terme <span class="math">u₀ ≠ 0</span>, alors :</p>
+        <div class="math-block">uₙ = u₀ · qⁿ</div>
+        <p>Plus généralement :</p>
+        <div class="math-block">uₙ = uₚ · qⁿ⁻ᵖ</div>
+      </div>
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 2 — Somme des termes</div>
+        <p>Pour <span class="math">q ≠ 1</span> :</p>
+        <div class="math-block">u₀ + u₁ + ... + uₙ = u₀ × (1 − qⁿ⁺¹) / (1 − q)</div>
+        <p>Cas particulier :</p>
+        <div class="math-block">1 + q + q² + ... + qⁿ = (1 − qⁿ⁺¹) / (1 − q)</div>
+      </div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 3 — Sens de variation (u₀ > 0)</div>
+      <div class="math-block">q > 1   →  suite strictement croissante
+0 < q < 1  →  suite strictement décroissante
+q < 0   →  suite non monotone (termes alternativement positifs et négatifs)</div>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Scintigraphie (décroissance radioactive)</div>
+      <p>Un médicament radioactif a une demi-vie de 6 heures : toutes les 6 heures, l'activité est divisée par 2.</p>
+      <p>Si l'activité initiale est <span class="math">u₀ = 200</span> MBq, la suite est géométrique de raison <span class="math">q = 1/2</span> :</p>
+      <div class="math-block">uₙ = 200 × (1/2)ⁿ</div>
+      <p>Après 24 h (soit <span class="math">n = 4</span> périodes) : <span class="math">u₄ = 200 × (1/16) = 12,5</span> MBq.</p>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Piscine (évaporation)</div>
+      <p>Une piscine perd chaque jour 2 % de son volume par évaporation. Si le volume initial est <span class="math">V₀</span>, le volume au bout de <span class="math">n</span> jours est :</p>
+      <div class="math-block">Vₙ = V₀ × (0,98)ⁿ</div>
+      <p>Suite géométrique de raison <span class="math">q = 0,98</span>.</p>
+    </div>
+  </div>
+
+  <div id="ch4-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">6</div>
+        <div class="ex-title">Placement bancaire avec intérêts composés</div>
+        <span class="ex-cap">Prop. 1 & 2</span>
+      </div>
+      <p>On place 1 500 € à un taux annuel de 3 %. Les intérêts sont capitalisés chaque année.</p>
+      <ol>
+        <li>Justifier que la suite des capitaux forme une suite géométrique. Donner sa raison et son premier terme.</li>
+        <li>Exprimer le capital après <span class="math">n</span> années.</li>
+        <li>Au bout de combien d'années le capital aura-t-il doublé ? (On pourra utiliser des essais ou le logarithme si connu.)</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>Chaque année, le capital est multiplié par <span class="math">1,03</span>. Suite géométrique de premier terme <span class="math">u₀ = 1500</span> et de raison <span class="math">q = 1,03</span>.</li>
+            <li><span class="math">uₙ = 1500 × (1,03)ⁿ</span></li>
+            <li>On cherche <span class="math">n</span> tel que <span class="math">1,03ⁿ ≥ 2</span>. Par essais : <span class="math">1,03²³ ≈ 1,97</span> et <span class="math">1,03²⁴ ≈ 2,03 > 2</span>. Après <strong>24 ans</strong>, le capital a doublé.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">7</div>
+        <div class="ex-title">Composants électroniques défectueux</div>
+        <span class="ex-cap">Cap. du cours</span>
+      </div>
+      <p>Un fabricant produit des composants électroniques. Chaque année, le taux de composants défectueux baisse de 15 % par rapport à l'année précédente. En 2020, on dénombre 800 composants défectueux sur 10 000 produits.</p>
+      <ol>
+        <li>Modéliser le nombre de composants défectueux par une suite géométrique.</li>
+        <li>Calculer le nombre de composants défectueux prévu en 2027.</li>
+        <li>En quelle année le nombre de composants défectueux passera-t-il sous la barre des 200 ?</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>Suite géométrique : <span class="math">u₀ = 800</span>, <span class="math">q = 0,85</span>. <span class="math">uₙ = 800 × (0,85)ⁿ</span> où <span class="math">n</span> est le nombre d'années après 2020.</li>
+            <li>2027 correspond à <span class="math">n = 7</span> : <span class="math">u₇ = 800 × (0,85)⁷ ≈ 800 × 0,321 ≈ 257</span> composants.</li>
+            <li>On cherche le plus petit <span class="math">n</span> tel que <span class="math">800 × (0,85)ⁿ < 200</span>, soit <span class="math">(0,85)ⁿ < 0,25</span>. Par essais : n = 8 → 0,272 ; n = 9 → 0,231 ; n = 10 → 0,197 < 0,25. En <strong>2030</strong>, le seuil est franchi.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 5 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-num">5</div>
+    <div class="chapter-title">
+      <h2>Arbres de probabilités</h2>
+      <p>Probabilités conditionnelles, formule des probabilités totales, Bayes</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Cours-ArbresProbabilites-2024.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/corrige_capacites_arbres_probabilites.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereSpecifique-ArbresProbabilites-2026.pdf" target="_blank" class="outline">✏️ Exercices</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-PremiereSpecifique-ArbresProbabilites-2026.pdf" target="_blank" class="outline">📋 Correction</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch5-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch5-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch5-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Probabilité conditionnelle</div>
+      <p>Soient <span class="math">A</span> et <span class="math">B</span> deux événements avec <span class="math">P(A) > 0</span>. La <strong>probabilité de B sachant A</strong> est :</p>
+      <div class="math-block">P(B|A) = P(A ∩ B) / P(A)</div>
+      <p>On peut également écrire : <span class="math">P(A ∩ B) = P(A) × P(B|A)</span> (règle de la multiplication).</p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Formule des probabilités totales</div>
+      <p>Si <span class="math">{A₁, A₂, ..., Aₙ}</span> est une partition de l'univers (événements incompatibles dont l'union est Ω), alors pour tout événement <span class="math">B</span> :</p>
+      <div class="math-block">P(B) = P(A₁) × P(B|A₁) + P(A₂) × P(B|A₂) + ... + P(Aₙ) × P(B|Aₙ)</div>
+      <p>Dans le cas d'une partition en deux : <span class="math">P(B) = P(A) × P(B|A) + P(Ā) × P(B|Ā)</span></p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 2 — Lecture d'un arbre pondéré</div>
+      <p>Dans un arbre de probabilités :</p>
+      <ul style="padding-left:1.4rem; margin-top:0.4rem;">
+        <li style="margin-bottom:0.3rem;">Les probabilités portées sur les branches d'un même nœud somment à 1.</li>
+        <li style="margin-bottom:0.3rem;">La probabilité d'un chemin est le <strong>produit</strong> des probabilités le long du chemin.</li>
+        <li>La probabilité d'un événement est la <strong>somme</strong> des probabilités des chemins qui lui correspondent.</li>
+      </ul>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Test de dépistage (Sujet Zéro 2025)</div>
+      <p>Une maladie touche 2 % de la population. Un test donne :</p>
+      <ul style="padding-left:1.4rem; margin-top:0.4rem;">
+        <li style="margin-bottom:0.3rem;">98 % de résultats positifs pour les malades (sensibilité)</li>
+        <li>5 % de faux positifs pour les non-malades (1 − spécificité)</li>
+      </ul>
+      <p style="margin-top:0.5rem;">Soit <span class="math">M</span> = « est malade » et <span class="math">T⁺</span> = « test positif ».</p>
+      <div class="math-block">P(T⁺) = P(M) × P(T⁺|M) + P(M̄) × P(T⁺|M̄)
+     = 0,02 × 0,98 + 0,98 × 0,05
+     = 0,0196 + 0,049 = 0,0686</div>
+      <p>Probabilité d'être malade avec un test positif (Bayes) :</p>
+      <div class="math-block">P(M|T⁺) = P(M ∩ T⁺) / P(T⁺) = 0,0196 / 0,0686 ≈ 0,286 soit environ 28,6 %</div>
+    </div>
+  </div>
+
+  <div id="ch5-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">8</div>
+        <div class="ex-title">Test de dépistage — Sujet Zéro 2025 (adapté)</div>
+        <span class="ex-cap">Formule des prob. totales</span>
+      </div>
+      <p>Une maladie touche 1,5 % de la population. Un test médical présente :</p>
+      <ul>
+        <li>une sensibilité de 96 % (proportion de malades correctement détectés)</li>
+        <li>une spécificité de 94 % (proportion de non-malades correctement identifiés)</li>
+      </ul>
+      <p style="margin-top:0.5rem;">On choisit une personne au hasard dans la population et on la soumet au test.</p>
+      <ol>
+        <li>Construire un arbre de probabilités.</li>
+        <li>Calculer la probabilité que le test soit positif.</li>
+        <li>Sachant que le test est positif, quelle est la probabilité que la personne soit réellement malade ?</li>
+        <li>Commenter le résultat obtenu en question 3.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <p>Notations : M = malade, T⁺ = test positif. P(M) = 0,015, P(T⁺|M) = 0,96, P(T⁺|M̄) = 0,06.</p>
+          <div class="math-block">2. P(T⁺) = P(M)×P(T⁺|M) + P(M̄)×P(T⁺|M̄)
+         = 0,015×0,96 + 0,985×0,06
+         = 0,0144 + 0,0591 = 0,0735</div>
+          <div class="math-block">3. P(M|T⁺) = P(M∩T⁺) / P(T⁺)
+           = 0,0144 / 0,0735 ≈ 0,196 soit environ 19,6 %</div>
+          <p>4. Bien que le test soit positif, la personne n'a qu'une probabilité d'environ 20 % d'être réellement malade. C'est la conséquence de la faible prévalence de la maladie (1,5 %) : les faux positifs sont beaucoup plus nombreux que les vrais positifs.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 6 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch6">
+  <div class="chapter-header">
+    <div class="chapter-num">6</div>
+    <div class="chapter-title">
+      <h2>Indépendance en probabilités</h2>
+      <p>Définition, critère, distinction avec l'incompatibilité</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Cours-Independance-2025V2.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-Cours-Independance-2025V2.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/ExoIndependance-20260319.pdf" target="_blank" class="outline">✏️ Exercices</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch6-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch6-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch6-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Événements indépendants</div>
+      <p>Deux événements <span class="math">A</span> et <span class="math">B</span> sont <strong>indépendants</strong> si et seulement si :</p>
+      <div class="math-block">P(A ∩ B) = P(A) × P(B)</div>
+      <p>Équivalence : si <span class="math">P(A) > 0</span>, alors A et B sont indépendants si et seulement si <span class="math">P(B|A) = P(B)</span>. La connaissance que A est réalisé ne modifie pas la probabilité de B.</p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Critère d'indépendance</div>
+      <p>Les événements <span class="math">A</span> et <span class="math">B</span> sont indépendants si et seulement si l'une des conditions équivalentes est satisfaite :</p>
+      <div class="math-block">P(A ∩ B) = P(A) × P(B)
+P(B|A) = P(B)   [si P(A) > 0]
+P(A|B) = P(A)   [si P(B) > 0]</div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 2 — Stabilité par complémentation</div>
+      <p>Si <span class="math">A</span> et <span class="math">B</span> sont indépendants, alors <span class="math">A</span> et <span class="math">B̄</span> sont indépendants, <span class="math">Ā</span> et <span class="math">B</span> sont indépendants, et <span class="math">Ā</span> et <span class="math">B̄</span> sont indépendants.</p>
+    </div>
+
+    <div class="card card-warning">
+      <div class="card-label warning">⚠ Remarque 1 — Indépendance ≠ Incompatibilité</div>
+      <div class="card-title">Confusion fréquente à éviter</div>
+      <p>Deux événements <strong>incompatibles</strong> ne peuvent pas se réaliser simultanément : <span class="math">P(A ∩ B) = 0</span>.</p>
+      <p>Deux événements <strong>indépendants</strong> vérifient <span class="math">P(A ∩ B) = P(A) × P(B)</span>.</p>
+      <p>Si <span class="math">P(A) > 0</span> et <span class="math">P(B) > 0</span>, alors deux événements incompatibles ne sont <strong>jamais indépendants</strong> (car <span class="math">P(A)×P(B) > 0 ≠ 0 = P(A∩B)</span>). Ces deux notions sont donc <strong>opposées</strong>, et non équivalentes.</p>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Appels téléphoniques (Sujet Zéro 2025)</div>
+      <p>Un employé reçoit en moyenne des appels selon un modèle probabiliste. On définit :</p>
+      <ul style="padding-left:1.4rem; margin-top:0.4rem;">
+        <li>A = « reçoit un appel le matin »</li>
+        <li>B = « reçoit un appel l'après-midi »</li>
+      </ul>
+      <p style="margin-top:0.4rem;">On suppose <span class="math">P(A) = 0,7</span>, <span class="math">P(B) = 0,6</span> et <span class="math">P(A ∩ B) = 0,42</span>.</p>
+      <p>On vérifie : <span class="math">P(A) × P(B) = 0,7 × 0,6 = 0,42 = P(A ∩ B)</span>. Les événements A et B sont donc <strong>indépendants</strong>.</p>
+    </div>
+  </div>
+
+  <div id="ch6-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">9</div>
+        <div class="ex-title">Tir à la cible — Indépendance</div>
+        <span class="ex-cap">Déf. 1 & Prop. 2</span>
+      </div>
+      <p>Un archer tire deux flèches indépendamment. La probabilité qu'il touche la cible à chaque tir est 0,8.</p>
+      <ol>
+        <li>Calculer la probabilité qu'il touche la cible avec les deux flèches.</li>
+        <li>Calculer la probabilité qu'il touche au moins une fois la cible.</li>
+        <li>Calculer la probabilité qu'il rate les deux tirs.</li>
+        <li>Vérifier que les événements « touche avec la 1ère flèche » et « rate avec la 2ème » sont indépendants.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <p>Soient A = « touche avec la 1ère » et B = « touche avec la 2ème ». A et B sont indépendants, P(A) = P(B) = 0,8.</p>
+          <ol>
+            <li>P(A ∩ B) = P(A) × P(B) = 0,8 × 0,8 = 0,64</li>
+            <li>P(touche au moins une fois) = 1 − P(rate les deux) = 1 − 0,2 × 0,2 = 1 − 0,04 = 0,96</li>
+            <li>P(Ā ∩ B̄) = 0,2 × 0,2 = 0,04</li>
+            <li>A et B̄ : P(A ∩ B̄) = 0,8 × 0,2 = 0,16 = P(A) × P(B̄) = 0,8 × 0,2. Indépendants. ✓</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 7 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch7">
+  <div class="chapter-header">
+    <div class="chapter-num">7</div>
+    <div class="chapter-title">
+      <h2>Fonctions exponentielles</h2>
+      <p>Propriétés algébriques, dérivée, tableau de variations, limite</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Cours-FonctionsExponentielles-2025.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Corrige-Capacites-FonctionsExponentielles-2025.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch7-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch7-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch7-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Fonction exponentielle de base a</div>
+      <p>Pour tout réel <span class="math">a > 0</span> et <span class="math">a ≠ 1</span>, la <strong>fonction exponentielle de base a</strong> est la fonction <span class="math">f : x ↦ aˣ</span> définie sur ℝ.</p>
+      <p>La fonction exponentielle <strong>naturelle</strong> (ou néperienne) est la fonction <span class="math">exp : x ↦ eˣ</span> où <span class="math">e ≈ 2,718</span>.</p>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Propriétés algébriques</div>
+      <p>Pour tous réels <span class="math">x</span> et <span class="math">y</span> :</p>
+      <div class="math-block">eˣ⁺ʸ = eˣ × eʸ
+eˣ⁻ʸ = eˣ / eʸ
+(eˣ)ʸ = eˣʸ
+e⁰ = 1,  e¹ = e,  e⁻ˣ = 1/eˣ</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 2 — Dérivée</div>
+        <p>La fonction exponentielle est dérivable sur ℝ et :</p>
+        <div class="math-block">(eˣ)' = eˣ</div>
+        <p>Plus généralement, si <span class="math">u</span> est une fonction dérivable :</p>
+        <div class="math-block">(eᵘ)' = u' × eᵘ</div>
+      </div>
+      <div class="card card-prop">
+        <div class="card-label prop">Prop. 3 — Variations et signe</div>
+        <p>La fonction <span class="math">exp</span> est <strong>strictement croissante</strong> sur ℝ.</p>
+        <div class="math-block">Pour tout x ∈ ℝ : eˣ > 0
+lim(x→+∞) eˣ = +∞
+lim(x→−∞) eˣ = 0</div>
+        <p>La courbe admet l'axe des abscisses comme asymptote horizontale en <span class="math">-∞</span>.</p>
+      </div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 4 — Croissance comparée</div>
+      <div class="math-block">lim(x→+∞) eˣ / xⁿ = +∞   pour tout entier n ≥ 0</div>
+      <p>L'exponentielle "l'emporte" sur toute puissance de <span class="math">x</span> en <span class="math">+∞</span>.</p>
+    </div>
+  </div>
+
+  <div id="ch7-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">10</div>
+        <div class="ex-title">Étude d'une fonction contenant une exponentielle</div>
+        <span class="ex-cap">Prop. 2 & 3</span>
+      </div>
+      <p>Soit la fonction <span class="math">f</span> définie sur ℝ par <span class="math">f(x) = (2x − 1)eˣ</span>.</p>
+      <ol>
+        <li>Calculer <span class="math">f'(x)</span>.</li>
+        <li>Étudier le signe de <span class="math">f'(x)</span> et dresser le tableau de variations de <span class="math">f</span>.</li>
+        <li>Déterminer les coordonnées du minimum de <span class="math">f</span>.</li>
+        <li>Vérifier que <span class="math">f(x) = 0</span> admet une unique solution et l'identifier.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li><span class="math">f'(x) = 2eˣ + (2x − 1)eˣ = eˣ(2 + 2x − 1) = eˣ(2x + 1)</span></li>
+            <li>Comme <span class="math">eˣ > 0</span> pour tout x, le signe de <span class="math">f'(x)</span> est celui de <span class="math">2x + 1</span>.
+              <br>• <span class="math">f'(x) < 0</span> pour <span class="math">x < −1/2</span> → décroissante
+              <br>• <span class="math">f'(x) > 0</span> pour <span class="math">x > −1/2</span> → croissante</li>
+            <li>Minimum en <span class="math">x = −1/2</span> : <span class="math">f(−1/2) = (−1 − 1)e^(−1/2) = −2/√e ≈ −1,213</span>.</li>
+            <li><span class="math">f(x) = 0 ⟺ (2x − 1)eˣ = 0 ⟺ 2x − 1 = 0 ⟺ x = 1/2</span>. Solution unique <span class="math">x = 1/2</span>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 8 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch8">
+  <div class="chapter-header">
+    <div class="chapter-num">8</div>
+    <div class="chapter-title">
+      <h2>Variation instantanée — Dérivée</h2>
+      <p>Taux de variation, nombre dérivé, tangente, dérivées usuelles</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-VariationInstantanée-2025V2.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Correction-PremiereOption-VariationInstantanée-2026.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+        <a href="https://www.geogebra.org/m/yj7rdxbm" target="_blank" class="outline">🔢 Figure GeoGebra</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch8-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch8-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch8-fiche" class="tab-content active">
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Taux de variation</div>
+      <p>Soit <span class="math">f</span> une fonction définie sur un intervalle I, et <span class="math">a ∈ I</span>. Le <strong>taux de variation</strong> de <span class="math">f</span> entre <span class="math">a</span> et <span class="math">a + h</span> (avec <span class="math">h ≠ 0</span>) est :</p>
+      <div class="math-block">τ(a, a+h) = [f(a+h) − f(a)] / h</div>
+      <p>Ce taux représente la pente de la droite sécante à la courbe passant par les points de coordonnées <span class="math">(a, f(a))</span> et <span class="math">(a+h, f(a+h))</span>.</p>
+    </div>
+
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 2</div>
+      <div class="card-title">Nombre dérivé (dérivée en un point)</div>
+      <p>La fonction <span class="math">f</span> est <strong>dérivable</strong> en <span class="math">a</span> si le taux de variation <span class="math">[f(a+h) − f(a)] / h</span> admet une limite finie quand <span class="math">h → 0</span>. Cette limite est le <strong>nombre dérivé</strong> de <span class="math">f</span> en <span class="math">a</span>, noté <span class="math">f'(a)</span>.</p>
+      <div class="math-block">f'(a) = lim(h→0) [f(a+h) − f(a)] / h</div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Équation de la tangente</div>
+      <p>La tangente à la courbe représentative de <span class="math">f</span> au point d'abscisse <span class="math">a</span> a pour équation :</p>
+      <div class="math-block">y = f'(a)(x − a) + f(a)</div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 2 — Dérivées usuelles</div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Fonction f</th><th>Dérivée f'</th><th>Domaine</th></tr>
+          <tr><td><span class="math">f(x) = k</span> (constante)</td><td><span class="math">f'(x) = 0</span></td><td>ℝ</td></tr>
+          <tr><td><span class="math">f(x) = x</span></td><td><span class="math">f'(x) = 1</span></td><td>ℝ</td></tr>
+          <tr><td><span class="math">f(x) = xⁿ</span></td><td><span class="math">f'(x) = nxⁿ⁻¹</span></td><td>ℝ (n ∈ ℕ*)</td></tr>
+          <tr><td><span class="math">f(x) = √x</span></td><td><span class="math">f'(x) = 1/(2√x)</span></td><td>]0, +∞[</td></tr>
+          <tr><td><span class="math">f(x) = 1/x</span></td><td><span class="math">f'(x) = −1/x²</span></td><td>ℝ \ {0}</td></tr>
+          <tr><td><span class="math">f(x) = eˣ</span></td><td><span class="math">f'(x) = eˣ</span></td><td>ℝ</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 3 — Règles de dérivation</div>
+      <div class="math-block">(u + v)' = u' + v'
+(ku)' = ku'        (k constante)
+(u × v)' = u'v + uv'
+(u/v)' = (u'v − uv') / v²   (v ≠ 0)</div>
+    </div>
+  </div>
+
+  <div id="ch8-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">11</div>
+        <div class="ex-title">Calcul de dérivées et tangentes</div>
+        <span class="ex-cap">Prop. 1–3</span>
+      </div>
+      <p>Pour chaque fonction, calculer la dérivée puis l'équation de la tangente au point indiqué :</p>
+      <ol>
+        <li><span class="math">f(x) = 3x² − 5x + 2</span>, tangente en <span class="math">x = 1</span>.</li>
+        <li><span class="math">g(x) = (x + 1)(2x − 3)</span>, tangente en <span class="math">x = 0</span>.</li>
+        <li><span class="math">h(x) = e²ˣ − x</span>, tangente en <span class="math">x = 0</span>.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li><span class="math">f'(x) = 6x − 5</span>. En <span class="math">x = 1</span> : <span class="math">f'(1) = 1</span> et <span class="math">f(1) = 0</span>. Tangente : <span class="math">y = x − 1</span>.</li>
+            <li><span class="math">g(x) = 2x² − x − 3</span>, donc <span class="math">g'(x) = 4x − 1</span>. En <span class="math">x = 0</span> : <span class="math">g'(0) = −1</span> et <span class="math">g(0) = −3</span>. Tangente : <span class="math">y = −x − 3</span>.</li>
+            <li><span class="math">h'(x) = 2e²ˣ − 1</span>. En <span class="math">x = 0</span> : <span class="math">h'(0) = 1</span> et <span class="math">h(0) = 1</span>. Tangente : <span class="math">y = x + 1</span>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPITRE 9 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch9">
+  <div class="chapter-header">
+    <div class="chapter-num">9</div>
+    <div class="chapter-title">
+      <h2>Variations globales d'une fonction</h2>
+      <p>Lien dérivée/variations, extrema, tableau de variations complet</p>
+      <div class="chapter-links">
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Cours-VariationGlobaleV2.pdf" target="_blank">📄 Cours PDF</a>
+        <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/Corrige-Cours-VariationGlobaleV2-tkztab.pdf" target="_blank" class="outline">✅ Capacités corrigées</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(this,'ch9-fiche')">📖 Fiche de révision</button>
+    <button class="tab" onclick="switchTab(this,'ch9-exercices')">✏️ Exercices</button>
+  </div>
+
+  <div id="ch9-fiche" class="tab-content active">
+    <div class="card card-prop">
+      <div class="card-label prop">Prop. 1 — Lien dérivée et monotonie</div>
+      <p>Soit <span class="math">f</span> une fonction dérivable sur un intervalle <span class="math">I</span>.</p>
+      <div class="math-block">f'(x) > 0 sur I  ⟺  f est strictement croissante sur I
+f'(x) < 0 sur I  ⟺  f est strictement décroissante sur I
+f'(x) = 0 sur I  ⟺  f est constante sur I</div>
+      <p><em>Attention :</em> Si <span class="math">f'(a) = 0</span> en un point isolé, cela ne remet pas en cause la monotonie globale.</p>
+    </div>
+
+    <div class="card card-definition">
+      <div class="card-label def">Déf. 1</div>
+      <div class="card-title">Extremum local</div>
+      <p>La fonction <span class="math">f</span> admet un <strong>maximum local</strong> (resp. minimum local) en <span class="math">a</span> si <span class="math">f(a) ≥ f(x)</span> (resp. <span class="math">f(a) ≤ f(x)</span>) pour tout <span class="math">x</span> dans un voisinage de <span class="math">a</span>.</p>
+      <p>Si <span class="math">f'</span> change de signe en <span class="math">a</span> (de + à −), alors <span class="math">f</span> a un maximum local en <span class="math">a</span>. Si <span class="math">f'</span> change de signe (de − à +), <span class="math">f</span> a un minimum local en <span class="math">a</span>.</p>
+    </div>
+
+    <div class="card card-method">
+      <div class="card-label method">Méthode — Dresser un tableau de variations complet</div>
+      <ol style="padding-left:1.4rem;">
+        <li style="margin-bottom:0.4rem;">Calculer <span class="math">f'(x)</span>.</li>
+        <li style="margin-bottom:0.4rem;">Résoudre <span class="math">f'(x) = 0</span> et étudier le signe de <span class="math">f'(x)</span>.</li>
+        <li style="margin-bottom:0.4rem;">Reporter les signes dans le tableau (lignes : x, signe de f', variations de f).</li>
+        <li>Calculer les valeurs de <span class="math">f</span> aux points critiques et aux bornes du domaine d'étude.</li>
+      </ol>
+    </div>
+
+    <div class="card card-example">
+      <div class="card-label example">Exemple du cours — Capacité 5 : Randonnée au lac d'Annecy</div>
+      <p>La vitesse (en km/h) d'un randonneur au temps <span class="math">t</span> (en heures, <span class="math">t ∈ [0; 5]</span>) est modélisée par :</p>
+      <div class="math-block">f(t) = −t³ + 6t² − 9t + 6</div>
+      <p><strong>1. Calcul de f'(t) :</strong></p>
+      <div class="math-block">f'(t) = −3t² + 12t − 9 = −3(t² − 4t + 3) = −3(t − 1)(t − 3)</div>
+      <p><strong>2. Signe de f'(t) :</strong></p>
+      <div class="math-block">f'(t) > 0  sur ]1 ; 3[   →  f croissante
+f'(t) < 0  sur ]0 ; 1[ et ]3 ; 5[  →  f décroissante</div>
+      <p><strong>3. Valeurs remarquables :</strong> <span class="math">f(0) = 6</span>, <span class="math">f(1) = 2</span> (min local), <span class="math">f(3) = 6</span> (max local), <span class="math">f(5) = -4</span>.</p>
+    </div>
+  </div>
+
+  <div id="ch9-exercices" class="tab-content">
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">12</div>
+        <div class="ex-title">Variations globales — Étude complète (type bac)</div>
+        <span class="ex-cap">Cap. 5 Ch.9</span>
+      </div>
+      <p>Soit <span class="math">f(x) = x³ − 3x² − 9x + 2</span> définie sur ℝ.</p>
+      <ol>
+        <li>Calculer <span class="math">f'(x)</span> et résoudre <span class="math">f'(x) = 0</span>.</li>
+        <li>Dresser le tableau de variations complet de <span class="math">f</span> sur <span class="math">[-2 ; 5]</span>.</li>
+        <li>Déterminer les extrema locaux de <span class="math">f</span> et préciser leur nature.</li>
+        <li>L'équation <span class="math">f(x) = 10</span> admet-elle des solutions sur <span class="math">[-2 ; 5]</span> ? Justifier.</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li><span class="math">f'(x) = 3x² − 6x − 9 = 3(x² − 2x − 3) = 3(x − 3)(x + 1)</span>. Solutions : <span class="math">x = −1</span> et <span class="math">x = 3</span>.</li>
+            <li>Signe de f' : f' > 0 sur ]−∞,−1[ et ]3,+∞[, f' < 0 sur ]−1,3[.
+              <br>f(−2) = −8−12+18+2 = 0 ; f(−1) = −1−3+9+2 = 7 (max local) ; f(3) = 27−27−27+2 = −25 (min local) ; f(5) = 125−75−45+2 = 7.</li>
+            <li>Maximum local en x = −1 : f(−1) = 7. Minimum local en x = 3 : f(3) = −25.</li>
+            <li>f(x) = 10 : on cherche si 10 est atteint. Le maximum global sur [−2;5] est max(f(−2), f(−1), f(3), f(5)) = max(0, 7, −25, 7) = 7 < 10. Donc f(x) = 10 n'a <strong>pas de solution</strong> sur [−2;5].</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-header">
+        <div class="ex-num">13</div>
+        <div class="ex-title">Optimisation — Aire maximale</div>
+        <span class="ex-cap">Application variations globales</span>
+      </div>
+      <p>Un jardinier veut clôturer un terrain rectangulaire en utilisant 80 m de clôture. Un côté est délimité par un mur existant (pas de clôture sur ce côté). Soient <span class="math">x</span> la longueur du côté perpendiculaire au mur (en m) et <span class="math">A(x)</span> l'aire du terrain.</p>
+      <ol>
+        <li>Exprimer <span class="math">A(x)</span> en fonction de <span class="math">x</span>. Préciser le domaine de définition.</li>
+        <li>Calculer <span class="math">A'(x)</span> et déterminer la valeur de <span class="math">x</span> maximisant l'aire.</li>
+        <li>Quelle est l'aire maximale ?</li>
+      </ol>
+      <details class="correction">
+        <summary>Correction</summary>
+        <div class="correction-body">
+          <ol>
+            <li>Les deux côtés de longueur x et le côté parallèle au mur de longueur l vérifient : 2x + l = 80, donc l = 80 − 2x. Aire : <span class="math">A(x) = x(80 − 2x) = 80x − 2x²</span>. Domaine : x ∈ ]0 ; 40[.</li>
+            <li><span class="math">A'(x) = 80 − 4x</span>. <span class="math">A'(x) = 0 ⟺ x = 20</span>. A' > 0 sur ]0;20[ et A' < 0 sur ]20;40[ : maximum en x = 20.</li>
+            <li><span class="math">A(20) = 80×20 − 2×400 = 1600 − 800 = 800 m²</span>.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES SECTION -->
+<section style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--border);">
+  <h2 style="font-family:var(--serif); font-size:1.4rem; margin-bottom:1.5rem; color:var(--ink);">📚 Ressources officielles — Frédéric Junier, Lycée du Parc</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-label def">Automatismes & QCM</div>
+      <p style="margin-bottom:0.8rem;">Entraîne-toi aux automatismes de calcul pour l'exercice 1 du bac (sans calculatrice).</p>
+      <a href="https://fjunier.forge.apps.education.fr/qcm-nsi-snt-maths/" target="_blank" style="display:inline-block; padding:0.4rem 0.9rem; background:var(--accent); color:white; text-decoration:none; border-radius:5px; font-size:0.83rem; font-weight:500;">🚀 Site QCM en ligne</a>
+    </div>
+    <div class="card">
+      <div class="card-label prop">Page du cours complet</div>
+      <p style="margin-bottom:0.8rem;">Tous les cours, exercices et corrections de la Première Ens. Spécifique 2025/2026.</p>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Progression/1EnsSc_2026.html" target="_blank" style="display:inline-block; padding:0.4rem 0.9rem; background:var(--green); color:white; text-decoration:none; border-radius:5px; font-size:0.83rem; font-weight:500;">🔗 Site de Frédéric Junier</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem;">
+    <div class="card-label method">Fiches méthodes disponibles</div>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/1Specifique-FicheMethode-Evolution.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Évolutions en %</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/1Specifique-FicheMethode-DevelopperFactoriser.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Développer & Factoriser</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/1Specifique-FonctionsAffines.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Fonctions affines</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/1Specifique-ResolutionsGraphiques.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Résolutions graphiques</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/1Specifique-Statistiques.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Statistiques</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/PremiereOption-Methodes-SuitesGeneralites-2025.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Méthodes suites</a>
+      <a href="https://www.frederic-junier.org/PremiereEnsSc2026/Cours/ensel240_annexe.pdf" target="_blank" style="padding:0.25rem 0.7rem; background:var(--amber-bg); color:var(--amber); border:1px solid rgba(122,74,10,0.25); border-radius:4px; font-size:0.78rem; text-decoration:none; font-weight:500;">Liste des automatismes</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Contenu basé sur les cours de <a href="https://www.frederic-junier.org/" target="_blank">Frédéric Junier</a> · Lycée du Parc, Lyon · 2025/2026</p>
+  <p style="margin-top:0.3rem;">Documents sous <a href="https://creativecommons.org/licenses/by/4.0/legalcode.fr" target="_blank">licence CC BY 4.0</a> · Application de révision non officielle</p>
+</footer>
+
+<script>
+function switchTab(btn, contentId) {
+  const chapter = btn.closest('.chapter');
+  chapter.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  chapter.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const content = document.getElementById(contentId);
+  if (content) content.classList.add('active');
+}
+
+// Active nav link on scroll
+const chapters = document.querySelectorAll('.chapter, #index');
+const navLinks = document.querySelectorAll('nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+chapters.forEach(ch => observer.observe(ch));
+</script>
+</body>
+</html>
